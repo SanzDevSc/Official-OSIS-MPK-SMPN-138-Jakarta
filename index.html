@@ -1,0 +1,2045 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arsip OSIS MPK SMPN 138 Jakarta</title>
+  <style>
+    /* ===== RESET & GLOBAL ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    :root {
+      --bg: #070b1b;
+      --card: rgba(255, 255, 255, .04);
+      --border: rgba(255, 255, 255, .08);
+      --text: #fff;
+      --muted: rgba(255, 255, 255, .65);
+      --grad: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
+    }
+
+    .light-mode {
+      --bg: #f5f7fb;
+      --card: rgba(0, 0, 0, .04);
+      --border: rgba(0, 0, 0, .08);
+      --text: #111;
+      --muted: rgba(0, 0, 0, .55);
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      overflow: hidden;
+      transition: background .4s, color .4s;
+    }
+
+    /* ===== PARTICLES CANVAS ===== */
+    #particles {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+    }
+
+    /* ===== APP WRAPPER ===== */
+    .app {
+      position: relative;
+      z-index: 1;
+      height: 100vh;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* ===== MAIN CARD ===== */
+    .main-card {
+      width: 100%;
+      max-width: 1400px;
+      height: 95vh;
+      background: rgba(8, 12, 25, .65);
+      backdrop-filter: blur(40px);
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .light-mode .main-card {
+      background: rgba(245, 247, 251, .85);
+    }
+
+    /* ===== HEADER ===== */
+    .header {
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, .05);
+      flex-shrink: 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .logo-box {
+      width: 55px;
+      height: 55px;
+      border-radius: 18px;
+      background: var(--grad);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 24px;
+    }
+
+    .logo-text h2 {
+      font-size: 1.2rem;
+      font-weight: 900;
+    }
+
+    .logo-text p {
+      font-size: .75rem;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .menu-btn {
+      cursor: pointer;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .03);
+      border: 1px solid rgba(255, 255, 255, .05);
+      user-select: none;
+      transition: background .2s;
+      font-size: 1.1rem;
+    }
+
+    .menu-btn:hover {
+      background: rgba(255, 255, 255, .08);
+    }
+
+    .theme-btn {
+      cursor: pointer;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .03);
+      border: 1px solid rgba(255, 255, 255, .05);
+      user-select: none;
+      transition: background .2s;
+      font-size: 1.1rem;
+    }
+
+    .theme-btn:hover {
+      background: rgba(255, 255, 255, .08);
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      padding: 60px;
+    }
+
+    .hero-content {
+      max-width: 700px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: rgba(102, 126, 234, .1);
+      color: #9ca8ff;
+      font-size: .8rem;
+      margin-bottom: 15px;
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      line-height: 1.05;
+      margin-bottom: 20px;
+    }
+
+    .gradient {
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      line-height: 1.9;
+      color: var(--muted);
+      margin-bottom: 30px;
+    }
+
+    .stats {
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .stat h3 {
+      font-size: 2rem;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .stat span {
+      font-size: .8rem;
+      color: var(--muted);
+    }
+
+    /* ===== PAGE-VIEW ===== */
+    .page-view {
+      position: absolute;
+      top: 120px;
+      left: 60px;
+      right: 60px;
+      bottom: 60px;
+      display: none;
+      animation: fadePage .4s ease;
+      overflow-y: auto;
+      padding-right: 10px;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    .page-view h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .page-view p {
+      max-width: 800px;
+      line-height: 2;
+      color: var(--muted);
+    }
+
+    .page-view::-webkit-scrollbar {
+      width: 5px;
+    }
+    .page-view::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .page-view::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, .15);
+      border-radius: 10px;
+    }
+
+    .light-mode .page-view::-webkit-scrollbar-thumb {
+      background: rgba(0, 0, 0, .15);
+    }
+
+    @keyframes fadePage {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media(max-width: 768px) {
+      .hero {
+        padding: 25px;
+      }
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+      .page-view {
+        left: 20px;
+        right: 20px;
+        top: 100px;
+        bottom: 30px;
+      }
+      .page-view h1 {
+        font-size: 2rem;
+      }
+    }
+
+    /* ========================================================== */
+    /* SIDEBAR STYLE                                             */
+    /* ========================================================== */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      right: -340px;
+      width: 320px;
+      height: 100vh;
+      background: rgba(8, 12, 25, .95);
+      backdrop-filter: blur(35px);
+      border-left: 1px solid rgba(255, 255, 255, .08);
+      z-index: 9999;
+      padding: 30px 25px;
+      transition: .45s cubic-bezier(.22, .61, .36, 1);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .light-mode .sidebar {
+      background: rgba(245, 247, 251, .95);
+      border-left: 1px solid rgba(0, 0, 0, .08);
+    }
+
+    .sidebar.active {
+      right: 0;
+    }
+
+    .sidebar-header {
+      margin-bottom: 30px;
+    }
+
+    .sidebar-header h2 {
+      font-size: 1.8rem;
+      letter-spacing: -.5px;
+    }
+
+    .sidebar-header p {
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .sidebar-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .sidebar-menu button {
+      background: rgba(255, 255, 255, .03);
+      border: 1px solid rgba(255, 255, 255, .05);
+      color: var(--text);
+      padding: 14px 18px;
+      border-radius: 15px;
+      cursor: pointer;
+      font-size: .95rem;
+      transition: .3s;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 500;
+    }
+
+    .sidebar-menu button:hover {
+      transform: translateX(8px);
+      background: rgba(255, 255, 255, .06);
+      border-color: rgba(255, 255, 255, .12);
+    }
+
+    .light-mode .sidebar-menu button {
+      background: rgba(0, 0, 0, .03);
+      border-color: rgba(0, 0, 0, .08);
+    }
+
+    .light-mode .sidebar-menu button:hover {
+      background: rgba(0, 0, 0, .06);
+    }
+
+    .sidebar-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .3);
+      z-index: 9998;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .4s;
+    }
+    .sidebar-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* ========================================================== */
+    /* TOAST NOTIFICATION                                        */
+    /* ========================================================== */
+    .toast-notification {
+      position: fixed;
+      top: 30px;
+      right: 30px;
+      padding: 15px 20px;
+      background: rgba(15, 20, 35, .95);
+      color: white;
+      border-radius: 15px;
+      border-left: 4px solid #4caf50;
+      z-index: 99999;
+      opacity: 0;
+      transform: translateX(100px);
+      transition: .4s;
+      max-width: 400px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, .3);
+    }
+
+    .light-mode .toast-notification {
+      background: rgba(255, 255, 255, .95);
+      color: #111;
+    }
+
+    .toast-notification.show {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* ========================================================== */
+    /* LOGIN & DASHBOARD STYLE                                   */
+    /* ========================================================== */
+    .login-card {
+      max-width: 450px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      padding: 25px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, .03);
+      border: 1px solid var(--border);
+    }
+
+    .login-card input {
+      height: 55px;
+      background: rgba(255, 255, 255, .03);
+      border: 1px solid var(--border);
+      outline: none;
+      padding: 0 18px;
+      color: var(--text);
+      border-radius: 14px;
+      font-size: .95rem;
+    }
+
+    .login-card input::placeholder {
+      color: var(--muted);
+    }
+
+    .login-card button {
+      height: 55px;
+      border: none;
+      cursor: pointer;
+      border-radius: 14px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
+      color: white;
+      transition: opacity .2s;
+    }
+
+    .login-card button:hover {
+      opacity: .85;
+    }
+
+    .admin-dashboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .admin-card {
+      padding: 25px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, .03);
+      border: 1px solid var(--border);
+      transition: transform .3s, border-color .2s;
+    }
+
+    .admin-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(255, 255, 255, .12);
+    }
+
+    .light-mode .admin-card {
+      background: rgba(0, 0, 0, .03);
+    }
+
+    .admin-card h3 {
+      margin-bottom: 8px;
+    }
+
+    .admin-card p {
+      color: var(--muted);
+    }
+
+    .admin-card .dashboard-btn {
+      margin-top: 10px;
+      width: 100%;
+      height: 40px;
+      border: none;
+      cursor: pointer;
+      border-radius: 10px;
+      background: #667eea;
+      color: white;
+      font-weight: 600;
+      transition: background .2s;
+    }
+
+    .admin-card .dashboard-btn:hover {
+      background: #5a6fd6;
+    }
+
+    .recent-list {
+      list-style: none;
+      padding: 0;
+      margin-top: 10px;
+    }
+
+    .recent-list li {
+      padding: 10px 15px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, .03);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+      color: var(--muted);
+    }
+
+    .light-mode .recent-list li {
+      background: rgba(0, 0, 0, .03);
+    }
+
+    /* ===== SETTINGS BOX ===== */
+    .settings-box {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      max-width: 600px;
+      margin-top: 20px;
+    }
+
+    .settings-box input {
+      height: 55px;
+      padding: 0 15px;
+      border: none;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, .04);
+      color: var(--text);
+      border: 1px solid var(--border);
+      outline: none;
+    }
+
+    .settings-box input::placeholder {
+      color: var(--muted);
+    }
+
+    .dashboard-btn {
+      margin-top: 10px;
+      width: 100%;
+      height: 45px;
+      border: none;
+      cursor: pointer;
+      border-radius: 12px;
+      background: #667eea;
+      color: white;
+      font-weight: 600;
+      transition: background .2s;
+    }
+
+    .dashboard-btn:hover {
+      background: #5a6fd6;
+    }
+
+    .logout-btn {
+      height: 50px;
+      border: none;
+      cursor: pointer;
+      border-radius: 12px;
+      background: #ff5252;
+      color: white;
+      font-weight: 600;
+      transition: background .2s;
+    }
+
+    .logout-btn:hover {
+      background: #e04848;
+    }
+
+    .upload-main-btn {
+      margin-top: 15px;
+      height: 55px;
+      padding: 0 25px;
+      border: none;
+      cursor: pointer;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      font-weight: 700;
+      transition: opacity .2s;
+      margin-right: 10px;
+    }
+
+    .upload-main-btn:hover {
+      opacity: .85;
+    }
+
+    .admin-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .admin-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .03);
+      border: 1px solid var(--border);
+    }
+
+    .light-mode .admin-item {
+      background: rgba(0, 0, 0, .03);
+    }
+
+    .admin-item .role-badge {
+      font-size: .7rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(102, 126, 234, .2);
+      color: #9ca8ff;
+    }
+
+    .admin-item .delete-btn {
+      padding: 6px 14px;
+      border: none;
+      border-radius: 8px;
+      background: #ff5252;
+      color: white;
+      cursor: pointer;
+      font-size: .8rem;
+    }
+
+    .admin-item .delete-btn:hover {
+      background: #e04848;
+    }
+
+    /* ===== SEARCH BOX ===== */
+    .search-box {
+      display: flex;
+      gap: 15px;
+      margin: 20px 0;
+      flex-wrap: wrap;
+    }
+
+    .search-box input {
+      flex: 1;
+      height: 55px;
+      padding: 0 20px;
+      border: none;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, .04);
+      color: var(--text);
+      border: 1px solid var(--border);
+      outline: none;
+      min-width: 200px;
+    }
+
+    .search-box input::placeholder {
+      color: var(--muted);
+    }
+
+    .search-box select {
+      width: 180px;
+      border: none;
+      border-radius: 15px;
+      padding: 0 15px;
+      background: rgba(255, 255, 255, .04);
+      color: var(--text);
+      border: 1px solid var(--border);
+      outline: none;
+      height: 55px;
+    }
+
+    .search-box select option {
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    /* ========================================================== */
+    /* UPLOAD & GALLERY STYLE                                     */
+    /* ========================================================== */
+    .upload-box {
+      margin-top: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      max-width: 700px;
+    }
+
+    .upload-box input,
+    .upload-box textarea,
+    .upload-box select {
+      background: rgba(255, 255, 255, .03);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 15px;
+      border-radius: 15px;
+      outline: none;
+      font-size: .95rem;
+    }
+
+    .upload-box textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .upload-box input::placeholder,
+    .upload-box textarea::placeholder {
+      color: var(--muted);
+    }
+
+    .upload-box select option {
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .upload-box button {
+      height: 55px;
+      border: none;
+      cursor: pointer;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
+      color: white;
+      font-weight: 700;
+      transition: opacity .2s;
+    }
+
+    .upload-box button:hover {
+      opacity: .85;
+    }
+
+    #dropZone {
+      height: 150px;
+      border: 2px dashed rgba(255, 255, 255, .2);
+      border-radius: 15px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: var(--muted);
+      cursor: pointer;
+      transition: border-color .3s, background .3s;
+    }
+
+    #dropZone:hover {
+      border-color: rgba(255, 255, 255, .4);
+      background: rgba(255, 255, 255, .03);
+    }
+
+    .light-mode #dropZone {
+      border-color: rgba(0, 0, 0, .2);
+    }
+
+    .light-mode #dropZone:hover {
+      border-color: rgba(0, 0, 0, .4);
+      background: rgba(0, 0, 0, .03);
+    }
+
+    .preview-image {
+      width: 100%;
+      max-width: 300px;
+      border-radius: 15px;
+      margin-top: 10px;
+    }
+
+    .arsip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .arsip-card {
+      padding: 20px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, .03);
+      border: 1px solid var(--border);
+      transition: transform .2s, border-color .2s;
+    }
+
+    .light-mode .arsip-card {
+      background: rgba(0, 0, 0, .03);
+    }
+
+    .arsip-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 255, 255, .12);
+    }
+
+    .arsip-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+
+    .arsip-card p {
+      color: var(--muted);
+      font-size: .9rem;
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+
+    .arsip-card small {
+      color: var(--muted);
+      font-size: .75rem;
+      display: block;
+    }
+
+    .arsip-thumb {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 15px;
+      margin-bottom: 15px;
+    }
+
+    .arsip-file {
+      width: 100%;
+      height: 180px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 4rem;
+      background: rgba(255, 255, 255, .03);
+      border-radius: 15px;
+      margin-bottom: 15px;
+      color: var(--muted);
+    }
+
+    .drive-btn {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: #4285F4;
+      color: white;
+      text-decoration: none;
+      font-size: .85rem;
+      margin-top: 5px;
+      transition: background .2s;
+    }
+
+    .drive-btn:hover {
+      background: #2b6fd4;
+    }
+
+    .qr-code {
+      width: 90px;
+      margin-top: 15px;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .edit-btn {
+      width: 100%;
+      height: 45px;
+      margin-bottom: 10px;
+      border: none;
+      border-radius: 10px;
+      background: #ff9800;
+      color: white;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background .2s;
+    }
+
+    .edit-btn:hover {
+      background: #e68900;
+    }
+
+    .hapus-btn {
+      width: 100%;
+      height: 45px;
+      border: none;
+      border-radius: 10px;
+      background: #ff5252;
+      color: white;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background .2s;
+    }
+
+    .hapus-btn:hover {
+      background: #e04848;
+    }
+
+    .arsip-empty {
+      color: var(--muted);
+      text-align: center;
+      padding: 40px 0;
+      font-size: 1.1rem;
+    }
+
+    /* ========================================================== */
+    /* PENGURUS STYLE                                            */
+    /* ========================================================== */
+    .pengurus-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .pengurus-card {
+      padding: 20px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, .04);
+      text-align: center;
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      transition: transform .2s;
+    }
+
+    .light-mode .pengurus-card {
+      background: rgba(0, 0, 0, .03);
+    }
+
+    .pengurus-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .pengurus-card img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 15px;
+      border: 3px solid #667eea;
+    }
+
+    .pengurus-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 5px;
+    }
+
+    .pengurus-card p {
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .pengurus-preview {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 15px;
+      margin-bottom: 15px;
+      border: 2px solid var(--border);
+    }
+
+    .pengurus-grid .admin-card input {
+      width: 100%;
+      height: 45px;
+      padding: 0 15px;
+      border: none;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .04);
+      color: var(--text);
+      border: 1px solid var(--border);
+      outline: none;
+      margin-bottom: 10px;
+    }
+
+    .light-mode .pengurus-grid .admin-card input {
+      background: rgba(0, 0, 0, .04);
+    }
+
+    .pengurus-grid .admin-card input::placeholder {
+      color: var(--muted);
+    }
+
+    .pengurus-grid .admin-card input[type="file"] {
+      padding: 10px;
+      height: auto;
+    }
+
+    .pengurus-grid .admin-card button {
+      width: 100%;
+      height: 45px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity .2s;
+    }
+
+    .pengurus-grid .admin-card button:hover {
+      opacity: .85;
+    }
+
+    /* ========================================================== */
+    /* SIDEBAR MENU EXTRA                                        */
+    /* ========================================================== */
+    .sidebar-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 10px 0;
+      opacity: .3;
+    }
+
+    .sidebar-label {
+      font-size: .7rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+      padding: 10px 0 5px;
+      opacity: .5;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== PARTICLES CANVAS ===== -->
+  <canvas id="particles"></canvas>
+
+  <!-- ===== APP ===== -->
+  <div class="app">
+    <div class="main-card">
+
+      <!-- HEADER -->
+      <div class="header">
+        <div class="logo">
+          <div class="logo-box">📂</div>
+          <div class="logo-text">
+            <h2>ARSATA</h2>
+            <p>Arsip OSIS & MPK SMPN 138 Jakarta</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="theme-btn" onclick="toggleTheme()">🌙</button>
+          <div class="menu-btn">☰</div>
+        </div>
+      </div>
+
+      <!-- HERO (home) -->
+      <div class="hero">
+        <div class="hero-content">
+          <div class="badge">✨ Sistem Arsip Digital Resmi</div>
+          <h1>
+            Menjaga
+            <span class="gradient">Jejak Sejarah</span>
+            Untuk Generasi Berikutnya
+          </h1>
+          <p>
+            ARSATA merupakan pusat arsip digital resmi
+            OSIS dan MPK SMPN 138 Jakarta yang digunakan
+            untuk menyimpan seluruh dokumentasi kegiatan,
+            prestasi, foto, video, proposal, LPJ,
+            dan perjalanan organisasi secara modern.
+          </p>
+          <div class="stats">
+            <div class="stat">
+              <h3 id="totalArsipStat">0</h3>
+              <span>Arsip</span>
+            </div>
+            <div class="stat">
+              <h3>0</h3>
+              <span>Pengunjung</span>
+            </div>
+            <div class="stat">
+              <h3>0</h3>
+              <span>Unduhan</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGE-VIEW -->
+      <div class="page-view" id="pageView"></div>
+
+    </div>
+  </div>
+
+  <!-- ========================================================== -->
+  <!-- JAVASCRIPT (SEMUA FITUR DIGABUNG)                         -->
+  <!-- ========================================================== -->
+  <script>
+    // ======================================================
+    // 1. PARTIKEL
+    // ======================================================
+    (function initParticles() {
+      const canvas = document.getElementById('particles');
+      const ctx = canvas.getContext('2d');
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      const particles = [];
+      const count = 80;
+
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          vx: (Math.random() - 0.5) * 0.5,
+          vy: (Math.random() - 0.5) * 0.5,
+          r: Math.random() * 2 + 1,
+        });
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        for (let p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+
+          if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+          if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(255,255,255,0.15)';
+          ctx.fill();
+        }
+
+        for (let i = 0; i < particles.length; i++) {
+          for (let j = i + 1; j < particles.length; j++) {
+            const dx = particles[i].x - particles[j].x;
+            const dy = particles[i].y - particles[j].y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 140) {
+              ctx.beginPath();
+              ctx.moveTo(particles[i].x, particles[i].y);
+              ctx.lineTo(particles[j].x, particles[j].y);
+              ctx.strokeStyle = `rgba(255,255,255,${0.06 * (1 - dist / 140)})`;
+              ctx.lineWidth = 0.8;
+              ctx.stroke();
+            }
+          }
+        }
+
+        requestAnimationFrame(draw);
+      }
+      draw();
+    })();
+
+    // ======================================================
+    // 2. THEME (DARK/LIGHT)
+    // ======================================================
+    function toggleTheme() {
+      document.body.classList.toggle('light-mode');
+      localStorage.setItem('arsata_theme', document.body.classList.contains('light-mode'));
+      const btn = document.querySelector('.theme-btn');
+      btn.textContent = document.body.classList.contains('light-mode') ? '☀️' : '🌙';
+    }
+
+    if (localStorage.getItem('arsata_theme') === 'true') {
+      document.body.classList.add('light-mode');
+      document.querySelector('.theme-btn').textContent = '☀️';
+    }
+
+    // ======================================================
+    // 3. TOAST SYSTEM
+    // ======================================================
+    function showToast(message, type = 'success') {
+      const toast = document.createElement('div');
+      toast.className = 'toast-notification';
+      toast.innerHTML = message;
+
+      if (type === 'error') {
+        toast.style.borderLeft = '4px solid #ff5252';
+      }
+
+      document.body.appendChild(toast);
+
+      setTimeout(() => {
+        toast.classList.add('show');
+      }, 100);
+
+      setTimeout(() => {
+        toast.remove();
+      }, 3500);
+    }
+
+    // ======================================================
+    // 4. ACTIVITY LOG
+    // ======================================================
+    let activityLog = JSON.parse(localStorage.getItem('arsata_logs')) || [];
+
+    function addLog(text) {
+      activityLog.unshift({
+        text,
+        date: new Date().toLocaleString()
+      });
+      localStorage.setItem('arsata_logs', JSON.stringify(activityLog));
+    }
+
+    // ======================================================
+    // 5. SIDEBAR SYSTEM
+    // ======================================================
+    const menuBtn = document.querySelector('.menu-btn');
+
+    const sidebar = document.createElement('div');
+    sidebar.className = 'sidebar';
+    sidebar.innerHTML = `
+      <div class="sidebar-header">
+        <h2>📂 ARSATA</h2>
+        <p>OSIS & MPK SMPN 138</p>
+      </div>
+      <div class="sidebar-menu">
+        <button onclick="showPage('home')">🏠 Beranda</button>
+        <button onclick="showPage('sejarah')">📜 Sejarah</button>
+        <button onclick="showPage('prestasi')">🏆 Prestasi</button>
+        <button onclick="showPage('kepengurusan')">👥 Kepengurusan</button>
+        <button onclick="showPage('kontak')">📞 Kontak</button>
+        <button onclick="showPage('arsip')">📂 Arsip</button>
+        <hr class="sidebar-divider">
+        <span class="sidebar-label">⚙ Admin</span>
+        <button onclick="showPage('admin')">🔐 Admin</button>
+      </div>
+    `;
+    document.body.appendChild(sidebar);
+
+    const overlay = document.createElement('div');
+    overlay.className = 'sidebar-overlay';
+    document.body.appendChild(overlay);
+
+    menuBtn.onclick = () => {
+      sidebar.classList.toggle('active');
+      overlay.classList.toggle('active');
+    };
+
+    overlay.addEventListener('click', () => {
+      sidebar.classList.remove('active');
+      overlay.classList.remove('active');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!sidebar.contains(e.target) && !menuBtn.contains(e.target)) {
+        sidebar.classList.remove('active');
+        overlay.classList.remove('active');
+      }
+    });
+
+    // ======================================================
+    // 6. DATABASE (localStorage)
+    // ======================================================
+    let arsipData = JSON.parse(localStorage.getItem('arsata_files')) || [];
+
+    // ======================================================
+    // 7. DATABASE PENGURUS
+    // ======================================================
+    let pengurusData = JSON.parse(localStorage.getItem('arsata_pengurus')) || {
+      osis: [
+        { id: 1, nama: 'Kosong', jabatan: 'Ketua OSIS', foto: '' },
+        { id: 2, nama: 'Kosong', jabatan: 'Wakil Ketua', foto: '' },
+        { id: 3, nama: 'Kosong', jabatan: 'Sekretaris 1', foto: '' },
+        { id: 4, nama: 'Kosong', jabatan: 'Sekretaris 2', foto: '' },
+        { id: 5, nama: 'Kosong', jabatan: 'Bendahara 1', foto: '' },
+        { id: 6, nama: 'Kosong', jabatan: 'Bendahara 2', foto: '' }
+      ],
+      mpk: [
+        { id: 1, nama: 'Kosong', jabatan: 'Ketua MPK', foto: '' },
+        { id: 2, nama: 'Kosong', jabatan: 'Wakil Ketua', foto: '' },
+        { id: 3, nama: 'Kosong', jabatan: 'Sekretaris', foto: '' },
+        { id: 4, nama: 'Kosong', jabatan: 'Bendahara', foto: '' },
+        { id: 5, nama: 'Kosong', jabatan: 'Koordinator Komisi', foto: '' },
+        { id: 6, nama: 'Kosong', jabatan: 'Koordinator Komisi', foto: '' }
+      ]
+    };
+
+    function savePengurus() {
+      localStorage.setItem('arsata_pengurus', JSON.stringify(pengurusData));
+    }
+
+    // ======================================================
+    // 8. MULTI ADMIN SYSTEM
+    // ======================================================
+    let adminList = JSON.parse(localStorage.getItem('arsata_admins')) || [{
+      username: 'Sanz',
+      password: 'Sanz123',
+      role: 'superadmin'
+    }];
+
+    function saveAdminList() {
+      localStorage.setItem('arsata_admins', JSON.stringify(adminList));
+    }
+
+    // ======================================================
+    // 9. PAGE SYSTEM (base pages)
+    // ======================================================
+    const pageContainer = document.getElementById('pageView');
+
+    const basePages = {
+      sejarah: `
+        <h1>📜 Sejarah</h1>
+        <p>
+          Halaman ini berisi perjalanan panjang
+          OSIS dan MPK SMPN 138 Jakarta. <br><br>
+          Mulai dari pembentukan organisasi,
+          pergantian kepengurusan,
+          hingga berbagai kegiatan besar
+          yang pernah dilaksanakan. <br><br>
+          Nantinya seluruh arsip sejarah,
+          foto lama,
+          dokumen penting,
+          dan dokumentasi organisasi
+          akan ditempatkan di halaman ini.
+        </p>
+      `,
+      prestasi: `
+        <h1>🏆 Prestasi</h1>
+        <p>
+          Seluruh prestasi siswa,
+          OSIS,
+          MPK,
+          dan sekolah akan ditampilkan
+          pada halaman ini. <br><br>
+          Prestasi akademik,
+          non akademik,
+          lomba tingkat kota,
+          provinsi,
+          hingga nasional.
+        </p>
+      `,
+      kontak: `
+        <h1>📞 Kontak</h1>
+        <p>
+          Hubungi OSIS dan MPK
+          SMPN 138 Jakarta melalui
+          media sosial resmi
+          dan kontak organisasi.
+        </p>
+      `
+    };
+
+    // ======================================================
+    // 10. ADMIN LOGIN (MULTI ADMIN)
+    // ======================================================
+    window.adminLogin = function() {
+      const user = document.getElementById('adminUser').value;
+      const pass = document.getElementById('adminPass').value;
+
+      const found = adminList.find(a => a.username === user && a.password === pass);
+
+      if (found) {
+        localStorage.setItem('arsata_admin', JSON.stringify(found));
+        showToast('Login berhasil!');
+        showAdminDashboard();
+      } else {
+        showToast('Login gagal!', 'error');
+      }
+    };
+
+    // ======================================================
+    // 11. DASHBOARD ADMIN
+    // ======================================================
+    function showAdminDashboard() {
+      const totalArsip = arsipData.length;
+      const totalFoto = arsipData.filter(x => x.kategori === 'foto').length;
+      const totalVideo = arsipData.filter(x => x.kategori === 'video').length;
+      const totalDokumen = arsipData.filter(x => x.kategori === 'dokumen').length;
+
+      const terbaru = arsipData.slice().reverse().slice(0, 5);
+
+      const adminSession = JSON.parse(localStorage.getItem('arsata_admin'));
+      const isSuperAdmin = adminSession && adminSession.role === 'superadmin';
+
+      let adminListHTML = '';
+      if (isSuperAdmin) {
+        adminListHTML = `
+          <div class="admin-list">
+            ${adminList.map(a => `
+              <div class="admin-item">
+                <span><strong>${a.username}</strong> <span class="role-badge">${a.role}</span></span>
+                ${a.username !== 'Sanz' ? `<button class="delete-btn" onclick="hapusAdmin('${a.username}')">Hapus</button>` : ''}
+              </div>
+            `).join('')}
+          </div>
+          <button onclick="tambahAdmin()" class="dashboard-btn" style="max-width:200px;">+ Tambah Admin</button>
+        `;
+      }
+
+      pageContainer.innerHTML = `
+        <h1>⚙ Dashboard Admin</h1>
+
+        <div class="admin-dashboard">
+          <div class="admin-card">
+            <h3>📂 Arsip</h3>
+            <p>${totalArsip}</p>
+          </div>
+          <div class="admin-card">
+            <h3>📸 Foto</h3>
+            <p>${totalFoto}</p>
+          </div>
+          <div class="admin-card">
+            <h3>🎥 Video</h3>
+            <p>${totalVideo}</p>
+          </div>
+          <div class="admin-card">
+            <h3>📄 Dokumen</h3>
+            <p>${totalDokumen}</p>
+          </div>
+          <div class="admin-card">
+            <h3>👤 Admin</h3>
+            <p>${adminSession ? adminSession.username : 'Tidak ada'}</p>
+          </div>
+          <div class="admin-card">
+            <h3>💾 Backup</h3>
+            <button onclick="exportBackup()" class="dashboard-btn">Export JSON</button>
+          </div>
+          <div class="admin-card">
+            <h3>📥 Restore</h3>
+            <input type="file" id="importFile" style="margin-top:10px;color:var(--text);width:100%;" />
+            <button onclick="importBackup()" class="dashboard-btn">Import</button>
+          </div>
+        </div>
+
+        <div class="admin-card" style="margin-top:20px;padding:20px;border-radius:20px;border:1px solid var(--border);background:rgba(255,255,255,.03);">
+          <h2>🕒 Arsip Terbaru</h2>
+          <ul class="recent-list">
+            ${terbaru.length > 0 ? terbaru.map(x => `<li>${x.judul}</li>`).join('') : '<li>Belum ada arsip</li>'}
+          </ul>
+        </div>
+
+        ${isSuperAdmin ? `
+          <hr style="margin:30px 0;opacity:.2;">
+          <h2>👥 Manajemen Admin</h2>
+          ${adminListHTML}
+        ` : ''}
+
+        <hr style="margin:30px 0;opacity:.2;">
+
+        <button onclick="openUploadPanel()" class="upload-main-btn">📤 Upload Arsip</button>
+        <button onclick="showGallery()" class="upload-main-btn">📂 Lihat Arsip</button>
+        <button onclick="kelolaOSIS()" class="upload-main-btn">👥 OSIS</button>
+        <button onclick="kelolaMPK()" class="upload-main-btn">🏛 MPK</button>
+        <button onclick="logoutAdmin()" class="logout-btn" style="margin-top:15px;">🚪 Logout</button>
+      `;
+    }
+
+    // ======================================================
+    // 12. TAMBAH ADMIN
+    // ======================================================
+    window.tambahAdmin = function() {
+      const username = prompt('Username Admin');
+      if (!username) return;
+
+      const password = prompt('Password Admin');
+      if (!password) return;
+
+      adminList.push({ username, password, role: 'admin' });
+      saveAdminList();
+      showToast('Admin berhasil ditambahkan');
+      showAdminDashboard();
+    };
+
+    // ======================================================
+    // 13. HAPUS ADMIN
+    // ======================================================
+    window.hapusAdmin = function(username) {
+      if (username === 'Sanz') {
+        showToast('Super Admin tidak bisa dihapus', 'error');
+        return;
+      }
+
+      adminList = adminList.filter(a => a.username !== username);
+      saveAdminList();
+      showToast('Admin dihapus');
+      showAdminDashboard();
+    };
+
+    // ======================================================
+    // 14. LOGOUT ADMIN
+    // ======================================================
+    window.logoutAdmin = function() {
+      localStorage.removeItem('arsata_admin');
+      showToast('Logout berhasil');
+      showPage('admin');
+    };
+
+    // ======================================================
+    // 15. EXPORT BACKUP JSON
+    // ======================================================
+    window.exportBackup = function() {
+      const data = {
+        arsip: arsipData,
+        admin: adminList,
+        pengurus: pengurusData,
+        tanggal: new Date()
+      };
+
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'arsata-backup.json';
+      a.click();
+      showToast('Backup berhasil diexport');
+    };
+
+    // ======================================================
+    // 16. IMPORT BACKUP JSON
+    // ======================================================
+    window.importBackup = function() {
+      const file = document.getElementById('importFile').files[0];
+      if (!file) {
+        showToast('Pilih file backup', 'error');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const data = JSON.parse(e.target.result);
+
+          if (data.arsip) {
+            arsipData = data.arsip;
+            localStorage.setItem('arsata_files', JSON.stringify(arsipData));
+          }
+
+          if (data.admin) {
+            adminList = data.admin;
+            saveAdminList();
+          }
+
+          if (data.pengurus) {
+            pengurusData = data.pengurus;
+            savePengurus();
+          }
+
+          showToast('Backup berhasil dipulihkan');
+          showAdminDashboard();
+          updateTotalArsip();
+        } catch {
+          showToast('File tidak valid', 'error');
+        }
+      };
+      reader.readAsText(file);
+    };
+
+    // ======================================================
+    // 17. UPLOAD PANEL (dengan drag & drop)
+    // ======================================================
+    window.openUploadPanel = function() {
+      const panel = document.getElementById('uploadPanel') || document.createElement('div');
+      panel.id = 'uploadPanel';
+
+      if (!document.getElementById('uploadPanel')) {
+        pageContainer.appendChild(panel);
+      }
+
+      panel.innerHTML = `
+        <div class="upload-box">
+          <h2>📤 Upload Arsip</h2>
+          <input id="judulArsip" placeholder="Judul Arsip" />
+          <textarea id="deskripsiArsip" placeholder="Deskripsi Arsip"></textarea>
+          <select id="kategoriArsip">
+            <option value="foto">Foto</option>
+            <option value="video">Video</option>
+            <option value="dokumen">Dokumen</option>
+          </select>
+          <div id="dropZone">📂 Seret file ke sini<br><small>atau klik pilih file</small></div>
+          <input type="file" multiple id="fileArsip" style="display:none;" />
+          <input id="driveLink" placeholder="Link Google Drive (Opsional)" />
+          <div id="previewArea"></div>
+          <button onclick="uploadArsip()">Simpan Arsip</button>
+        </div>
+      `;
+
+      initDropZone();
+      initPreview();
+    };
+
+    // ======================================================
+    // 18. DROP ZONE
+    // ======================================================
+    function initDropZone() {
+      const dropZone = document.getElementById('dropZone');
+      const fileInput = document.getElementById('fileArsip');
+
+      if (!dropZone || !fileInput) return;
+
+      dropZone.addEventListener('click', () => fileInput.click());
+
+      dropZone.addEventListener('dragover', e => {
+        e.preventDefault();
+        dropZone.style.borderColor = 'rgba(102,126,234,0.6)';
+      });
+
+      dropZone.addEventListener('dragleave', () => {
+        dropZone.style.borderColor = '';
+      });
+
+      dropZone.addEventListener('drop', e => {
+        e.preventDefault();
+        dropZone.style.borderColor = '';
+        fileInput.files = e.dataTransfer.files;
+        initPreview();
+        showToast(`${e.dataTransfer.files.length} file siap diupload`);
+      });
+
+      fileInput.addEventListener('change', () => {
+        if (fileInput.files.length > 0) {
+          showToast(`${fileInput.files.length} file siap diupload`);
+          initPreview();
+        }
+      });
+    }
+
+    // ======================================================
+    // 19. PREVIEW FOTO
+    // ======================================================
+    function initPreview() {
+      const input = document.getElementById('fileArsip');
+      if (!input) return;
+
+      const previewArea = document.getElementById('previewArea');
+      if (!previewArea) return;
+
+      previewArea.innerHTML = '';
+
+      for (let file of input.files) {
+        if (file.type.startsWith('image/')) {
+          const reader = new FileReader();
+          reader.onload = e => {
+            previewArea.innerHTML += `<img src="${e.target.result}" class="preview-image" />`;
+          };
+          reader.readAsDataURL(file);
+        }
+      }
+    }
+
+    // ======================================================
+    // 20. UPLOAD ARSIP (MULTI UPLOAD + QR + LOG)
+    // ======================================================
+    window.uploadArsip = function() {
+      const judul = document.getElementById('judulArsip').value;
+      const deskripsi = document.getElementById('deskripsiArsip').value;
+      const kategori = document.getElementById('kategoriArsip').value;
+      const fileInput = document.getElementById('fileArsip');
+      const driveLink = document.getElementById('driveLink').value;
+      const files = fileInput.files;
+
+      if (!judul) {
+        showToast('Isi judul arsip', 'error');
+        return;
+      }
+
+      if (files.length === 0 && !driveLink) {
+        showToast('Pilih file atau isi Google Drive link', 'error');
+        return;
+      }
+
+      let thumbnail = '';
+      if (driveLink.includes('drive.google.com')) {
+        const match = driveLink.match(/\/d\/(.*?)\//);
+        if (match) {
+          thumbnail = `https://drive.google.com/thumbnail?id=${match[1]}`;
+        }
+      }
+
+      if (files.length > 0) {
+        for (let file of files) {
+          const reader = new FileReader();
+          reader.onload = function(e) {
+            const data = {
+              id: Date.now() + Math.random() * 1000,
+              judul: files.length > 1 ? `${judul} (${file.name})` : judul,
+              deskripsi,
+              kategori,
+              driveLink,
+              thumbnail: thumbnail,
+              fileName: file.name,
+              fileType: file.type,
+              preview: e.target.result || '',
+              tanggal: new Date().toLocaleDateString('id-ID', {
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+              })
+            };
+
+            arsipData.push(data);
+            localStorage.setItem('arsata_files', JSON.stringify(arsipData));
+          };
+          reader.readAsDataURL(file);
+        }
+
+        setTimeout(() => {
+          addLog('Upload arsip: ' + judul + ' (' + files.length + ' file)');
+          showToast(files.length + ' arsip berhasil diupload!');
+          showGallery();
+          updateTotalArsip();
+        }, 500);
+
+      } else {
+        const data = {
+          id: Date.now(),
+          judul,
+          deskripsi,
+          kategori,
+          driveLink,
+          thumbnail: thumbnail,
+          fileName: '',
+          fileType: '',
+          preview: '',
+          tanggal: new Date().toLocaleDateString('id-ID', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric'
+          })
+        };
+
+        arsipData.push(data);
+        localStorage.setItem('arsata_files', JSON.stringify(arsipData));
+        addLog('Upload arsip: ' + judul + ' (Drive link)');
+        showToast('Arsip berhasil ditambahkan');
+        showGallery();
+        updateTotalArsip();
+      }
+    };
+
+    // ======================================================
+    // 21. EDIT ARSIP
+    // ======================================================
+    window.editArsip = function(id) {
+      const arsip = arsipData.find(x => x.id === id);
+      if (!arsip) return;
+
+      const judul = prompt('Edit Judul', arsip.judul);
+      if (!judul) return;
+
+      arsip.judul = judul;
+      localStorage.setItem('arsata_files', JSON.stringify(arsipData));
+      showToast('Arsip diperbarui');
+      showGallery();
+    };
+
+    // ======================================================
+    // 22. RENDER ARSIP
+    // ======================================================
+    function renderArsip(data) {
+      const grid = document.getElementById('arsipGrid');
+      if (!grid) return;
+
+      grid.innerHTML = '';
+
+      if (data.length === 0) {
+        grid.innerHTML = `<p class="arsip-empty">Tidak ada arsip ditemukan</p>`;
+        return;
+      }
+
+      data.slice().reverse().forEach(item => {
+        const thumb = item.thumbnail || item.preview || '';
+        const isImage = thumb && (thumb.startsWith('data:image/') || thumb.startsWith('https://drive.google.com/thumbnail'));
+
+        const qrData = item.driveLink || item.judul;
+
+        grid.innerHTML += `
+          <div class="arsip-card">
+            ${isImage ?
+              `<img src="${thumb}" class="arsip-thumb" alt="${item.judul}" />` :
+              `<div class="arsip-file">📄</div>`
+            }
+            <h3>${item.judul}</h3>
+            <p>${item.deskripsi || 'Tidak ada deskripsi'}</p>
+            <small>📅 ${item.tanggal} · ${item.kategori}</small>
+            ${item.driveLink ? `<br><br><a href="${item.driveLink}" target="_blank" class="drive-btn">🔗 Google Drive</a>` : ''}
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=${encodeURIComponent(qrData)}" class="qr-code" />
+            <br><br>
+            <button onclick="editArsip(${item.id})" class="edit-btn">✏️ Edit</button>
+            <button onclick="hapusArsip(${item.id})" class="hapus-btn">🗑 Hapus</button>
+          </div>
+        `;
+      });
+    }
+
+    // ======================================================
+    // 23. SEARCH ARSIP
+    // ======================================================
+    window.searchArsip = function(keyword) {
+      keyword = keyword.toLowerCase();
+      const hasil = arsipData.filter(item =>
+        item.judul.toLowerCase().includes(keyword) ||
+        (item.deskripsi && item.deskripsi.toLowerCase().includes(keyword))
+      );
+      renderArsip(hasil);
+    };
+
+    // ======================================================
+    // 24. FILTER KATEGORI
+    // ======================================================
+    window.filterKategori = function(kategori) {
+      if (kategori === 'all') {
+        renderArsip(arsipData);
+        return;
+      }
+      const hasil = arsipData.filter(item => item.kategori === kategori);
+      renderArsip(hasil);
+    };
+
+    // ======================================================
+    // 25. GALLERY
+    // ======================================================
+    window.showGallery = function() {
+      pageContainer.classList.add('active');
+      pageContainer.innerHTML = `
+        <h1>📂 Arsip Digital</h1>
+
+        <div class="search-box">
+          <input placeholder="Cari arsip..." onkeyup="searchArsip(this.value)" />
+          <select onchange="filterKategori(this.value)">
+            <option value="all">Semua</option>
+            <option value="foto">Foto</option>
+            <option value="video">Video</option>
+            <option value="dokumen">Dokumen</option>
+          </select>
+        </div>
+
+        <div class="arsip-grid" id="arsipGrid"></div>
+
+        <button onclick="showPage('admin')" class="upload-main-btn" style="margin-top:20px;">⬅ Kembali</button>
+      `;
+
+      renderArsip(arsipData);
+    };
+
+    // ======================================================
+    // 26. HAPUS ARSIP (dengan log)
+    // ======================================================
+    window.hapusArsip = function(id) {
+      if (!confirm('Hapus arsip ini?')) return;
+
+      const item = arsipData.find(x => x.id === id);
+      if (item) {
+        addLog('Hapus arsip: ' + item.judul);
+      }
+
+      arsipData = arsipData.filter(x => x.id !== id);
+      localStorage.setItem('arsata_files', JSON.stringify(arsipData));
+      showToast('Arsip dihapus');
+      showGallery();
+      updateTotalArsip();
+    };
+
+    // ======================================================
+    // 27. UPDATE TOTAL ARSIP
+    // ======================================================
+    function updateTotalArsip() {
+      const total = arsipData.length;
+      const statEl = document.getElementById('totalArsipStat');
+      if (statEl) statEl.textContent = total;
+    }
+
+    // ======================================================
+    // 28. KELOLA OSIS
+    // ======================================================
+    window.kelolaOSIS = function() {
+      pageContainer.classList.add('active');
+      let html = `
+        <h1>👥 Pengurus OSIS</h1>
+        <div class="pengurus-grid">
+      `;
+
+      pengurusData.osis.forEach((item, index) => {
+        html += `
+          <div class="admin-card">
+            <img src="${item.foto || 'https://via.placeholder.com/150'}" class="pengurus-preview" />
+            <input id="osis_nama_${index}" value="${item.nama}" placeholder="Nama" />
+            <input id="osis_jabatan_${index}" value="${item.jabatan}" placeholder="Jabatan" />
+            <input type="file" id="osis_foto_${index}" />
+            <button onclick="simpanOSIS(${index})">Simpan</button>
+          </div>
+        `;
+      });
+
+      html += `</div><button onclick="showPage('admin')" class="upload-main-btn" style="margin-top:20px;">⬅ Kembali</button>`;
+      pageContainer.innerHTML = html;
+    };
+
+    // ======================================================
+    // 29. SIMPAN OSIS
+    // ======================================================
+    window.simpanOSIS = function(index) {
+      const nama = document.getElementById(`osis_nama_${index}`).value;
+      const jabatan = document.getElementById(`osis_jabatan_${index}`).value;
+      const file = document.getElementById(`osis_foto_${index}`).files[0];
+
+      pengurusData.osis[index].nama = nama;
+      pengurusData.osis[index].jabatan = jabatan;
+
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          pengurusData.osis[index].foto = e.target.result;
+          savePengurus();
+          showToast('Data OSIS diperbarui');
+          kelolaOSIS();
+        };
+        reader.readAsDataURL(file);
+      } else {
+        savePengurus();
+        showToast('Data OSIS diperbarui');
+        kelolaOSIS();
+      }
+    };
+
+    // ======================================================
+    // 30. KELOLA MPK
+    // ======================================================
+    window.kelolaMPK = function() {
+      pageContainer.classList.add('active');
+      let html = `
+        <h1>🏛 Pengurus MPK</h1>
+        <div class="pengurus-grid">
+      `;
+
+      pengurusData.mpk.forEach((item, index) => {
+        html += `
+          <div class="admin-card">
+            <img src="${item.foto || 'https://via.placeholder.com/150'}" class="pengurus-preview" />
+            <input id="mpk_nama_${index}" value="${item.nama}" placeholder="Nama" />
+            <input id="mpk_jabatan_${index}" value="${item.jabatan}" placeholder="Jabatan" />
+            <input type="file" id="mpk_foto_${index}" />
+            <button onclick="simpanMPK(${index})">Simpan</button>
+          </div>
+        `;
+      });
+
+      html += `</div><button onclick="showPage('admin')" class="upload-main-btn" style="margin-top:20px;">⬅ Kembali</button>`;
+      pageContainer.innerHTML = html;
+    };
+
+    // ======================================================
+    // 31. SIMPAN MPK
+    // ======================================================
+    window.simpanMPK = function(index) {
+      const nama = document.getElementById(`mpk_nama_${index}`).value;
+      const jabatan = document.getElementById(`mpk_jabatan_${index}`).value;
+      const file = document.getElementById(`mpk_foto_${index}`).files[0];
+
+      pengurusData.mpk[index].nama = nama;
+      pengurusData.mpk[index].jabatan = jabatan;
+
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          pengurusData.mpk[index].foto = e.target.result;
+          savePengurus();
+          showToast('Data MPK diperbarui');
+          kelolaMPK();
+        };
+        reader.readAsDataURL(file);
+      } else {
+        savePengurus();
+        showToast('Data MPK diperbarui');
+        kelolaMPK();
+      }
+    };
+
+    // ======================================================
+    // 32. SHOW PENGURUS PAGE (User View)
+    // ======================================================
+    window.showPengurusPage = function() {
+      pageContainer.classList.add('active');
+
+      let html = `
+        <h1>👥 Kepengurusan OSIS</h1>
+        <div class="pengurus-grid">
+      `;
+
+      pengurusData.osis.forEach(item => {
+        html += `
+          <div class="pengurus-card">
+            <img src="${item.foto || 'https://via.placeholder.com/200'}" />
+            <h3>${item.nama}</h3>
+            <p>${item.jabatan}</p>
+          </div>
+        `;
+      });
+
+      html += `
+        </div>
+        <h1 style="margin-top:50px;">🏛 Kepengurusan MPK</h1>
+        <div class="pengurus-grid">
+      `;
+
+      pengurusData.mpk.forEach(item => {
+        html += `
+          <div class="pengurus-card">
+            <img src="${item.foto || 'https://via.placeholder.com/200'}" />
+            <h3>${item.nama}</h3>
+            <p>${item.jabatan}</p>
+          </div>
+        `;
+      });
+
+      html += `</div>`;
+      pageContainer.innerHTML = html;
+    };
+
+    // ======================================================
+    // 33. SHOW PAGE (master navigasi)
+    // ======================================================
+    window.showPage = function(page) {
+      document.querySelector('.hero').style.display = 'none';
+
+      if (page === 'home') {
+        pageContainer.classList.remove('active');
+        document.querySelector('.hero').style.display = 'flex';
+        updateTotalArsip();
+      } else if (page === 'kepengurusan') {
+        showPengurusPage();
+      } else if (page === 'admin') {
+        const adminSession = localStorage.getItem('arsata_admin');
+        if (adminSession) {
+          showAdminDashboard();
+        } else {
+          pageContainer.innerHTML = `
+            <h1>🔐 Admin Login</h1>
+            <p style="margin-bottom:25px;">Masuk sebagai administrator untuk mengelola arsip.</p>
+            <div class="login-card">
+              <input id="adminUser" type="text" placeholder="Username" />
+              <input id="adminPass" type="password" placeholder="Password" />
+              <button onclick="adminLogin()">Masuk Dashboard</button>
+              <div id="loginStatus"></div>
+            </div>
+          `;
+        }
+        pageContainer.classList.add('active');
+      } else if (page === 'arsip') {
+        showGallery();
+      } else {
+        pageContainer.classList.add('active');
+        pageContainer.innerHTML = basePages[page] || '<h1>Halaman tidak ditemukan</h1>';
+      }
+
+      sidebar.classList.remove('active');
+      overlay.classList.remove('active');
+    };
+
+    // ======================================================
+    // 34. INIT
+    // ======================================================
+    document.querySelector('.hero').style.display = 'flex';
+    pageContainer.classList.remove('active');
+    updateTotalArsip();
+  </script>
+
+</body>
+</html>
